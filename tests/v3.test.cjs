@@ -26,6 +26,8 @@ test('KiCad imports board metadata, rotated pad, duplicate pin names and both si
 });
 test('Revision matching distinguishes incorrect and unknown identities',()=>{
  const d=ctx.boardParts('X442UQ Rev 2.0');
+ assert.equal(ctx.boardParts('Asus X442UQ r2.0').rev,'2.0');
+ assert.equal(ctx.boardParts('R512').rev,'');
  assert.equal(d.name,'X442UQ');assert.equal(d.rev,'2.0');
  assert.equal(ctx.revStatus('2.0',d).rank,0);
  assert.equal(ctx.revStatus('2.1',d).rank,2);
@@ -57,7 +59,7 @@ test('Bench report prioritizes repeat evidence and respects lead, unit and groun
 });
 test('Metadata search restricts hosts, executable downloads, duplicates and non-board entries',()=>{
  const r={name:'Demo PCB',url:'/file/demo/'};
- const rows=boards.normalize({results:[r,r,{...r,url:'https://example.org/'},{...r,url:'/abc.exe'},{name:'BIOS',url:'/file/firmware'}]});
+ const rows=boards.normalize({results:[r,r,{name:'Demo NORMAL',format:'bin',url:'/file/bin-only/'},{...r,url:'https://example.org/'},{...r,url:'/abc.exe'},{name:'BIOS',url:'/file/firmware'}]});
  assert.equal(rows.length,1);assert.equal(rows[0].url,'https://enginerys.com/file/demo/');
 });
 test('Online search rejects unsupported payloads before fetching',async()=>{

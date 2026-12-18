@@ -215,9 +215,9 @@ const catalog=[
 ].map(([name,rev,format,url,board=''])=>({name,rev,format,url,board}));
 function canonical(s){return String(s||'').toUpperCase().replace(/[^A-Z0-9]/g,'')}
 function revision(s){return String(s||'').trim().toUpperCase().replace(/^R(?:EV(?:ISION)?)?\.?\s*(?=\d)/,'')}
-function readRev(s){return String(s).match(/(?:^|[^a-z0-9])rev(?:ision)?[.\s:_-]*([a-z]?\d+(?:\.\d+)*[a-z]?|[a-z])\b/i)?.[1]?.toUpperCase()||''}
+function readRev(s){return String(s).match(/(?:^|[^a-z0-9])r(?:ev(?:ision)?|(?=\.?\d+\.\d))[.\s:_-]*([a-z]?\d+(?:\.\d+)*[a-z]?|[a-z])\b/i)?.[1]?.toUpperCase()||''}
 function boardParts(s){
-  let rev=readRev(s);let name=rev?s.replace(/\brev(?:ision)?[.\s:_-]*[a-z0-9.]+/i,'').trim():s.trim();
+  let rev=readRev(s);let name=rev?s.replace(/\br(?:ev(?:ision)?|(?=\.?\d+\.\d))[.\s:_-]*[a-z0-9.]+/i,'').trim():s.trim();
   return {name,rev}
 }
 function revStatus(expected,entry){

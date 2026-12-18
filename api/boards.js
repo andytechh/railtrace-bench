@@ -8,7 +8,7 @@ function normalize(data) {
     if(!r||typeof r!=='object')continue;
     const name=String(r.title||r.filename||r.file_name||r.name||r.file||'').trim().slice(0,200);
     const format=String(r.format||r.extension||r.ext||r.type||r.kind||'').slice(0,32);
-    if(!name||/\b(bios|firmware|dump)\b|\.(exe|bin|bat|msi|cmd)\b/i.test(name+' '+format))continue;
+    if(!name||/^\.?(exe|bin|bat|msi|cmd|rom|cap|js|bios|dll|sh|efi)$/i.test(format)||/\b(bios|firmware|dump)\b|\.(exe|bin|bat|msi|cmd)\b/i.test(name+' '+format))continue;
     let url='';
     for(const field of [r.page_url,r.page,r.path,r.url,r.link,r.href,r.telegram_url,r.telegram,r.tg_url,r.post_url,r.slug?'/file/'+r.slug+'/':null]){
       if(typeof field!=='string'||!field)continue;
