@@ -34,6 +34,14 @@ test('Revision matching distinguishes incorrect and unknown identities',()=>{
  assert.equal(ctx.revStatus('2.0',{}).rank,1);
  assert.equal(ctx.sameBoard(d,d),false);
 });
+test('Mixed revisions never inherit a match from the first listed model',()=>{
+ const entry={name:'X442UF R2.0&X442UQ R2.1'};
+ assert.equal(ctx.revStatus('2.0',entry).rank,1);
+ assert.equal(ctx.revStatus('2.1',entry).rank,1);
+ assert.equal(ctx.revStatus('2.0',{name:'Demo Rev 2.1',rev:'2.0'}).rank,1);
+ assert.equal(ctx.revStatus('2.0',{name:'Demo Rev 2.0',rev:'2.0'}).rank,0);
+ assert.equal(ctx.readRev(entry.name),'');
+});
 test('Reference imports discard private fields and compare only identical point, PCB and revision',()=>{
  const b={board:'AB-23',rev:'2.0'};
  const x=ctx.cleanEntry({...b,schema:'rt3',type:'reference',title:'VIN',ohms:60,detail:'test',file:'raw',photos:['private']});

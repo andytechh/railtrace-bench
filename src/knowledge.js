@@ -87,7 +87,7 @@ function openEntry(i){
  $('allEntries').onclick=libraryView;
  $('sendEntry').onclick=()=>download(JSON.stringify(x),'RailTrace-'+x.type+'.json','application/json');
  $('copyEntry').onclick=async()=>{
-  const origin=location.protocol==='file:'?'https://railtrace-bench.vercel.app':location.origin;
+  const origin=location.protocol==='file:'?'https://railtrace-v3.vercel.app':location.origin;
   const url=origin+'/#contribution='+utf64(new TextEncoder().encode(JSON.stringify(x)));
   const area=$('copied');
   try{await navigator.clipboard.writeText(url);area.textContent='Link copied. Only this contribution is included.'}

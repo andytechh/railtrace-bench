@@ -1,6 +1,6 @@
 # RailTrace V3
 
-[Open the app](https://railtrace-bench.vercel.app)
+[Open the app](https://railtrace-v3.vercel.app)
 
 RailTrace is a browser-based laptop troubleshooting workspace. Open a compatible boardview to inspect pins and electrical connections, or mark verified points on a photo or blank grid. Each repair case has its own notes, measurements and backup.
 
@@ -33,3 +33,9 @@ The app records readings from a separate multimeter. Disconnect all power and ve
 3. Open Analyze to review repeated readings and compare against working-board samples matching board ID, revision and point. The library starts empty. Use the case notes dialog to edit identification for older manual cases.
 4. Optional local AI summaries and photo observations require a compatible browser Prompt API and device model. The browser may offer a model download. Verify all observations independently. The measurement review works without AI.
 5. Save a solution or reference in Repair library. Review the fields before sharing. A link encodes a single entry in its URL fragment. Anyone with the link can read it. A JSON file carries the same entry. Neither includes the original case, board file or photos. Recipients review entries before saving locally. There is no central public database.
+
+## Deployment
+
+Vercel project `railtrace-v3` is connected to `andytechh/railtrace-bench`. Pushes to `main` build production from source using `vercel.json`. Use separate branches for previews. Run the tests and regenerate the offline build before pushing.
+
+Cases are local to each browser and site. To move a case, open the [original site](https://railtrace-bench.vercel.app) in the browser that saved it, export the private backup, and use **Restore case** on the V3 site. Keep your backup until you check the restored case. Transfer individual library entries separately via JSON.

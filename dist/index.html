@@ -146,7 +146,7 @@ h1{font-size:clamp(2.4rem,4vw,3.4rem);letter-spacing:-.055em;line-height:1;margi
 </div>
 <div class="row"><h2>Repair cases</h2><button class="outline" id="restore"><i data-i="restore"></i>Restore case</button></div>
 <div id="cases"></div>
-<div class="row low"><small>Cases stay in this browser. Export a backup before clearing site data.</small><button class="inline" id="formats">Supported formats</button></div>
+<div class="row low"><small>Cases stay in this browser. Moving from the original site? Export a case there, then restore it here.</small><button class="inline" id="formats">Supported formats</button></div>
 </div>
 <input hidden id="pick" type="file">
 <main>
@@ -215,13 +215,16 @@ const catalog=[
 ].map(([name,rev,format,url,board=''])=>({name,rev,format,url,board}));
 function canonical(s){return String(s||'').toUpperCase().replace(/[^A-Z0-9]/g,'')}
 function revision(s){return String(s||'').trim().toUpperCase().replace(/^R(?:EV(?:ISION)?)?\.?\s*(?=\d)/,'')}
-function readRev(s){return String(s).match(/(?:^|[^a-z0-9])r(?:ev(?:ision)?|(?=\.?\d+\.\d))[.\s:_-]*([a-z]?\d+(?:\.\d+)*[a-z]?|[a-z])\b/i)?.[1]?.toUpperCase()||''}
+function readRevisions(s){return [...String(s).matchAll(/(?:^|[^a-z0-9])r(?:ev(?:ision)?|(?=\.?\d+\.\d))[.\s:_-]*([a-z]?\d+(?:\.\d+)*[a-z]?|[a-z])\b/gi)].map(m=>m[1].toUpperCase())}
+function readRev(s){const found=new Set(readRevisions(s));return found.size===1?[...found][0]:''}
 function boardParts(s){
   let rev=readRev(s);let name=rev?s.replace(/\br(?:ev(?:ision)?|(?=\.?\d+\.\d))[.\s:_-]*[a-z0-9.]+/i,'').trim():s.trim();
   return {name,rev}
 }
 function revStatus(expected,entry){
-  const actual=revision(entry.rev||readRev(entry.name));
+  const revisions=new Set([...readRevisions(entry.name),revision(entry.rev)].filter(Boolean));
+  if(revisions.size>1)return {label:'Multiple revisions · Check listing',rank:1};
+  const actual=[...revisions][0];
   if(!expected||!actual)return {label:actual?'Rev '+actual:'Revision unknown',rank:1};
   return revision(expected)===actual?{label:'Rev '+actual+' matches',rank:0}:{label:'Different rev '+actual,rank:2}
 }
@@ -244,7 +247,7 @@ function lookup(query,rev){
  modal('Find a board','<h2>'+esc(query)+(rev?' · Rev '+esc(rev):'')+'</h2>'+noteBox('Compare the board number and revision printed on the PCB. A matching filename alone cannot verify a board.')+
   '<div id="catalogHits">'+(renderSources(entries,rev)||noteBox('No matching saved cases or built-in listings.'))+'</div>'+
   '<div class="sub">External search</div><div id="extHits"></div>'+
-  '<button class="primary wide" id="external">Search Enginerys</button>'+noteBox('Online search sends only the board query. External listings may require an account or a format conversion. Open only trusted data files.')+
+  '<button class="primary wide" id="external">Search Enginerys</button>'+noteBox('Online search sends only the board query. Listings can include firmware or archives. Verify the contents, access terms and format. Open only trusted data files.')+
   '<p class="outlinks"><a href="https://www.google.com/search?q='+external+'%20boardview%20site%3Aenginerys.com" target="_blank" rel="noreferrer">Enginerys via Google</a> · <a href="https://www.google.com/search?q='+external+'%20boardview%20file%20%28site%3Aeditaefa.com%20OR%20site%3Alaptop-dz.com%20OR%20site%3Aacademia.infosquad.com.ar%29" target="_blank" rel="noreferrer">More catalogs</a></p>'+
   '<div class="duo gap"><button class="outline" id="importFound">Open file</button><button class="outline" id="noResult">Manual case</button></div>');
  $('catalogHits').onclick=e=>{const id=e.target.closest('[data-case]')?.dataset.case;if(id){closeModal();launch(library.get(id)).catch(failed)}};
@@ -1138,7 +1141,7 @@ function openEntry(i){
  $('allEntries').onclick=libraryView;
  $('sendEntry').onclick=()=>download(JSON.stringify(x),'RailTrace-'+x.type+'.json','application/json');
  $('copyEntry').onclick=async()=>{
-  const origin=location.protocol==='file:'?'https://railtrace-bench.vercel.app':location.origin;
+  const origin=location.protocol==='file:'?'https://railtrace-v3.vercel.app':location.origin;
   const url=origin+'/#contribution='+utf64(new TextEncoder().encode(JSON.stringify(x)));
   const area=$('copied');
   try{await navigator.clipboard.writeText(url);area.textContent='Link copied. Only this contribution is included.'}
