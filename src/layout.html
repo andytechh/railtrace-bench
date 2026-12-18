@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RailTrace · Laptop diagnostics</title><style>/*STYLE*/</style></head>
+<body class="home">
+<header>
+<div class="brand"><svg viewBox="0 0 36 36" width="36" height="36" fill="none" stroke="white" stroke-width="2.5"><rect width="36" height="36" rx="10" fill="#00796b" stroke="none"/><path d="M7 26V15h9l5-6h7M28 17h-6l-6 7h-2"/><circle cx="28" cy="9" r="2.6" fill="#00796b"/><circle cx="14" cy="24" r="2.6" fill="#00796b"/><path d="M22 24h7v5"/></svg>RailTrace</div>
+<button id="back" class="outline">Cases</button><div id="searchWrap"><i data-i="search"></i><input autocomplete="off" id="search" aria-label="Search components and nets" placeholder="Search components or nets…"><kbd>/</kbd><div id="results" hidden></div></div>
+<div class="actions"><span id="privacy"><i data-i="shield"></i> On this device</span><button class="icon" id="caseinfo" aria-label="Case notes and backup" title="Case notes and backup"><i data-i="folder"></i></button><button id="log"><i data-i="log"></i><span>Reading log</span><b id="count">0</b></button><button class="icon" id="help" aria-label="Help and offline copy" title="Help and offline copy"><i data-i="help"></i></button></div>
+</header>
+<div id="home">
+<div class="hero">
+<div><div class="eyebrow">Laptop diagnostics</div><h1>Start a repair</h1>
+<p>Trace a power rail, check for a short, and keep your measurements with the board.</p></div>
+<canvas id="art" width="1100" height="500" aria-hidden="true"></canvas>
+</div>
+<div class="modes">
+<button id="openBoard"><i data-i="board"></i><strong>Open a boardview</strong><span>Find pins and follow connected pads in a compatible FZ file or pin table.</span><b>Choose file</b></button>
+<button id="noBoard"><i data-i="camera"></i><strong>Work without a boardview</strong><span>Mark points on a photo of either side, or start with a blank inspection grid.</span><b>Start manual case</b></button>
+</div>
+<div class="row"><h2>Repair cases</h2><button class="outline" id="restore"><i data-i="restore"></i>Restore case</button></div>
+<div id="cases"></div>
+<div class="row low"><small>Cases stay in this browser. Export a backup before clearing site data.</small><button class="inline" id="formats">Supported formats</button></div>
+</div>
+<input hidden id="pick" type="file">
+<main>
+<section id="viewer">
+<div class="bar"><div class="boardname"><i data-i="board"></i><strong id="boardtitle"></strong><span id="type" class="badge"></span></div>
+<div class="sides"><button id="bottom">Bottom</button><button id="topSide">Top</button></div>
+<button class="icon" id="expand" title="Expand or restore map" aria-label="Expand or restore map"><i data-i="expand"></i></button></div>
+<div id="stage">
+<canvas id="map" aria-label="Interactive motherboard pad map. Search above for keyboard access."></canvas>
+<div class="tray zoom"><button id="minus" aria-label="Zoom out" title="Zoom out">−</button><button id="scale" title="Fit board" aria-label="Fit board">100%</button><button id="plus" aria-label="Zoom in" title="Zoom in">+</button><em></em><button id="fit" title="Fit board" aria-label="Fit board"><i data-i="fit"></i></button></div>
+<div class="tray opt"><button id="rotate" aria-label="Rotate board" title="Rotate 90°"><i data-i="rotate"></i></button><button id="mirror" aria-label="Mirror horizontally" title="Mirror horizontally"><i data-i="mirror"></i></button><em></em><button id="layers" aria-label="Map layers" title="Map layers"><i data-i="layers"></i></button></div>
+<div id="layerbox" hidden></div>
+<div id="hint" hidden></div>
+<div id="manualtools" hidden><button id="photo">Photo</button><button id="addPoint">+ Point</button></div><div id="selection"></div>
+</div>
+<div class="status"><span><b class="dot"></b>Selected pin</span><span><b class="dot net"></b>Same net</span><span><b class="dot ground"></b>Ground</span><span class="stats"></span></div>
+</section>
+<section id="bench">
+<div class="tabs"><button id="guide"><i data-i="pulse"></i>Diagnostics</button><button id="inspect"><i data-i="chip"></i>Inspector</button></div>
+<div id="panel"></div><div id="foot"></div>
+</section>
+</main>
+<dialog id="dialog"><div class="dialogHead"><strong id="dialogTitle"></strong><button class="icon" id="close" aria-label="Close"><i data-i="close"></i></button></div><div id="content"></div></dialog>
+<div id="toast" role="status" hidden></div>
+
+<script>/*APP*/</script></body></html>

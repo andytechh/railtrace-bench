@@ -1,0 +1,26 @@
+# Keep customer repair materials and private hardware files outside version control.
+*.fz
+*.brd
+*.bdv
+*.cad
+*.bvr
+*.tvw
+*.csv
+*.tsv
+*.pdf
+*.jpg
+*.jpeg
+*.png
+*.webp
+*.zip
+*.json
+!vercel.json
+cases/
+uploads/
+private/
+.env*
+.vercel/
+.openai/
+__pycache__/
+node_modules/
+.DS_Store
