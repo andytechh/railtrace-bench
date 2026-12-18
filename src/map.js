@@ -62,7 +62,7 @@ function render(){
   g.font='bold '+Math.min(16,Math.max(11,p.r*k*.85))+'px monospace';g.fillStyle='#0b202a';g.fillText(p.id,x,y+.5)
  }
  markers.length=0;
- if(layers['Test markers']&&mode==='guide'&&sym==='No power'&&zoom<3){
+ if(!probePair&&layers['Test markers']&&mode==='guide'&&sym==='No power'&&zoom<3){
   tests.forEach(({p},i)=>{
    if(p.part.side!==side||i>=5)return;let [x,y]=project(p.x,p.y);if(x<0||y<0||x>w||y>h)return;
    let [u,v]=[[34,-31],[34,27],[29,25],[-29,-32],[33,-31]][i];
@@ -77,6 +77,8 @@ function render(){
  finishMap()
 }
 function finishMap(){
+ $('photoAI').hidden=!manual||!photos[side];
+ drawProbes();
  $('scale').textContent=Math.round(zoom*100)+'%';$('bottom').classList.toggle('active',side===1);$('topSide').classList.toggle('active',side===0);$('mirror').classList.toggle('active',flip);
  $('selection').hidden=!selected;if(!selected)return; $('selection').innerHTML='<button id="locate" title="Center selected pin">'+icon('target')+esc(address(selected))+(selected.part.side!==side?' ('+sides[selected.part.side]+')':'')+'</button><button class="selnet" id="netdetails" title="Inspect connections">'+esc(net||'Unnamed')+'</button>';
  $('locate').onclick=()=>focus(selected);$('netdetails').onclick=()=>inspect(selected,false)

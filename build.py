@@ -3,8 +3,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 SCRIPTS = (
-    "ui", "files", "indexer", "profile", "workspace", "map",
-    "inspector", "manual", "links", "guide", "meter",
+    "ui", "catalog", "files", "indexer", "profile", "workspace", "map",
+    "inspector", "manual", "links", "guide", "meter", "probes", "knowledge", "coach",
 )
 
 
@@ -15,7 +15,7 @@ def read(name):
 def build():
     layout = read("layout.html")
     script = "\n".join(read(name + ".js") for name in SCRIPTS)
-    page = layout.replace("/*STYLE*/", read("styles.css")).replace("/*APP*/", script)
+    page = layout.replace("/*STYLE*/", read("styles.css") + read("v3.css")).replace("/*APP*/", script)
     output = ROOT / "dist" / "index.html"
     output.parent.mkdir(exist_ok=True)
     output.write_bytes(page.encode("utf-8"))

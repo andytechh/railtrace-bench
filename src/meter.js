@@ -29,7 +29,7 @@ function reading(p){
  $('reading').onsubmit=e=>{
   e.preventDefault();let x={index:p.index,net:p.net,kind:$('kind').value,v:+$('val').value,unit:$('unit').value,note:$('note').value.trim(),time:Date.now(),sym,ground:groundLabel(),lead,res:resolution};
   records.unshift(x);persist();update();let next=sym==='No power'?tests.findIndex(y=>!recent(y)):-1;
-  modal('Reading saved','<h2>'+esc(address(p))+' · '+esc(statusOf(x))+'</h2>'+feedback(x)+(alt?'<button class="outline wide gap" data-pin="'+alt.index+'">Check '+esc(address(alt))+' on this net</button>':'')+
+  modal('Reading saved','<h2>'+esc(address(p))+' · '+esc(statusOf(x))+'</h2>'+feedback(x)+comparison(current,p,x)+(alt?'<button class="outline wide gap" data-pin="'+alt.index+'">Check '+esc(address(alt))+' on this net</button>':'')+
   (next>=0?'<button class="primary wide" data-test="'+next+'">Locate '+esc(tests[next].name)+'</button>':'')+
   '<button class="inline wide" id="review">Review readings</button>'+(!storage?noteBox('Browser storage unavailable. Export the log before leaving.'):''));
   $('review').onclick=review;
@@ -54,7 +54,7 @@ function exportCSV(){
 function logView(){
  modal('Reading log',noteBox(storage?'Readings stay in this browser. Save a CSV before clearing browser data or switching devices.':'Storage is unavailable. Export a CSV before closing this page.')+
  (records.length?'<div class="row gap"><button class="outline" id="railSummary">Review rails</button><button id="export" class="primary">'+icon('down')+'Export CSV</button></div>':'<h3>No readings yet</h3>'+noteBox('Select a power rail and set up your meter. You can also record readings from the Inspector.'))+
- records.map((x,i)=>'<div class="entry"><div class="row"><strong>'+esc(address(all[x.index]))+' · '+esc(statusOf(x))+'</strong><button aria-label="Remove reading '+(i+1)+'" class="icon" data-remove="'+i+'">'+icon('trash')+'</button></div><button class="inline mono" data-pin="'+x.index+'">'+esc(x.net)+'</button><p class="muted">'+esc(x.sym)+' · '+esc(x.ground)+'<br>'+new Date(x.time).toLocaleString()+' · Leads '+x.lead+' Ω</p><p>'+esc(x.note)+'</p><details><summary>Interpretation</summary>'+feedback(x)+'</details></div>').join(''));
+ records.map((x,i)=>'<div class="entry"><div class="row"><strong>'+esc(address(all[x.index]))+' · '+esc(statusOf(x))+'</strong><button aria-label="Remove reading '+(i+1)+'" class="icon" data-remove="'+i+'">'+icon('trash')+'</button></div><button class="inline mono" data-pin="'+x.index+'">'+esc(x.net)+'</button><p class="muted">'+esc(x.sym)+' · '+esc(x.ground)+'<br>'+new Date(x.time).toLocaleString()+' · Leads '+x.lead+' Ω</p><p>'+esc(x.note)+'</p><details><summary>Interpretation</summary>'+feedback(x)+comparison(current,all[x.index],x)+'</details></div>').join(''));
  if(records.length){$('railSummary').onclick=review;$('export').onclick=exportCSV}
  document.querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{let i=+b.dataset.remove;modal('Remove reading?',noteBox('Remove '+esc(address(all[records[i].index]))+' · '+esc(statusOf(records[i]))+' from this browser?')+'<div class="row"><button class="outline" id="cancel">Cancel</button><button class="primary" id="remove">Remove</button></div>');$('cancel').onclick=logView;$('remove').onclick=()=>{records.splice(i,1);persist();update();logView()}})
 }

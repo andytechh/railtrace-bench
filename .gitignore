@@ -24,3 +24,4 @@ private/
 __pycache__/
 node_modules/
 .DS_Store
+*.kicad_pcb

@@ -1,4 +1,4 @@
-# RailTrace
+# RailTrace V3
 
 [Open the app](https://railtrace-bench.vercel.app)
 
@@ -13,11 +13,11 @@ python3 build.py
 python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
 ```
 
-Open [localhost](http://127.0.0.1:8000). The build script uses the Python standard library. Run `node --test tests/import.test.cjs` with Node.js 22 or newer to check the importer. Commit the regenerated HTML with source changes.
+Open [localhost](http://127.0.0.1:8000). The build script uses the Python standard library. Run `node --test tests/*.test.cjs` with Node.js 22 or newer to check the importers, diagnostics, references and search. Commit the regenerated HTML with source changes.
 
 ## Board data
 
-- Supports compatible unencrypted two-stream FZ files, matching plain text exports, and CSV or TSV pin tables. The Supported formats dialog includes a sample table.
+- Supports compatible unencrypted two-stream FZ files, matching plain text exports, KiCad text boards with named pads, and CSV or TSV pin tables. The Supported formats dialog includes a sample table.
 - The ASUS X442UQ Rev 2.0 profile activates for a matching file fingerprint. Supply your own boardview. No vendor board files are bundled.
 - Dashed lines show shared nets or manually verified connections. Physical copper routing is unknown.
 - Repair cases use browser storage. Export a private case backup before clearing site data or switching devices. Backups can contain board files and photos.
@@ -25,3 +25,11 @@ Open [localhost](http://127.0.0.1:8000). The build script uses the Python standa
 ## Measurements
 
 The app records readings from a separate multimeter. Disconnect all power and verify zero volts before resistance testing. A low in-circuit reading alone cannot identify a failed component.
+
+## V3 workflow
+
+1. Search by PCB code and revision. Compare results with the physical board. The local catalog links to a few external listings and open projects. Online lookup is optional. The Vercel function in `api/boards.js` sends the search text to Enginerys and returns listing metadata. Availability, compatibility, licenses and download conditions vary. A local static server provides only the built-in index and external links.
+2. Import a supported file or mark verified points in a manual case. The probe illustration follows the selected supply and a labeled GND point. Check physical accessibility and alignment before using a meter.
+3. Open Analyze to review repeated readings and compare against working-board samples matching board ID, revision and point. The library starts empty. Use the case notes dialog to edit identification for older manual cases.
+4. Optional local AI summaries and photo observations require a compatible browser Prompt API and device model. The browser may offer a model download. Verify all observations independently. The measurement review works without AI.
+5. Save a solution or reference in Repair library. Review the fields before sharing. A link encodes a single entry in its URL fragment. Anyone with the link can read it. A JSON file carries the same entry. Neither includes the original case, board file or photos. Recipients review entries before saving locally. There is no central public database.

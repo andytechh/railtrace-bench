@@ -33,13 +33,17 @@ function testList(){
 }
 function update(){
  if(!current)return;
+ $('coach').classList.toggle('active',mode==='coach');
+ if(probePair&&probePair.red!==selected)probePair=null;
  $('count').textContent=records.length;
  $('guide').classList.toggle('active',mode==='guide');$('inspect').classList.toggle('active',mode==='inspect');
  document.querySelector('.stats').textContent=manual?all.length+' points · '+current.links.length+' links':parts.size.toLocaleString()+' parts · '+nets.size.toLocaleString()+' nets';
+ if(mode==='coach')return showCoach();
  const guide=mode==='guide',id=selected?.index;
  let body=guide?'<div class="sym">'+icon('bolt')+'<select id="sym" aria-label="Symptom">'+symptoms.map(t=>'<option '+(t===sym?'selected':'')+'>'+t+'</option>').join('')+'</select></div>':'';
  body+='<button class="shortHelp wide" id="shortHelp">'+icon('meter')+'How to test for a short</button>';
  if(guide)body+=noteBox(playbooks[sym][1])+safety();
+ if(valid(selected))body+='<button class="wide probeBtn" id="probeBtn">'+icon('target')+'Show probe placement</button>'+pairControls();
  if(selected)body+='<button class="outline wide connect" id="graph">'+icon('layers')+'Connections · '+esc(selected.part.ref)+'</button>';
  if(guide){
   body+=(asus&&sym!=='No power'?'<details><summary>General power checks</summary>'+noteBox('These are the general no-power checks. Verify relevance to this symptom before measuring.')+testList()+'</details>':testList())+(asus?'<button class="inline gap" id="path">View adapter input path</button>':'');
@@ -61,7 +65,7 @@ function update(){
   if(!measure){if(manual){if(!placing)startPoint()}else{input.focus();find()}return}
   if(!ready)setup();else reading(selected)
  };
- $('shortHelp').onclick=learn;
+ wirePair();$('shortHelp').onclick=learn;if($('probeBtn'))$('probeBtn').onclick=probeGuide;
  if($('graph'))$('graph').onclick=()=>connectionMap(selected);
  if($('sym'))$('sym').onchange=e=>{sym=e.target.value;ready=false;if(asus){selected=sym==='No power'?tests[0].p:null;net=selected?.net||'';choice=selected?0:-1;fit()}persist();update();learn()};
  if($('resetMeter'))$('resetMeter').onclick=()=>{ready=false;update()};
@@ -82,7 +86,7 @@ function review(){
 }
 document.addEventListener('click',e=>{if(e.target.closest('[data-view]')){closeModal();inspect(parts.get(e.target.closest('[data-view]').dataset.view).pins[0])}});
 async function init(){try{for(let c of await caseStorage('getAll'))library.set(c.id,c)}catch{storage=false}home()}
-init()
+window.addEventListener('DOMContentLoaded',init);
 function cover(){
  const c=$('art').getContext('2d');c.translate(500,270);c.rotate(-.28);c.scale(1.22,1.22);
  function rect(x,y,w,h,col,r=4){c.fillStyle=col;c.beginPath();c.roundRect(x,y,w,h,r);c.fill()}
