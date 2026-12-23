@@ -4,6 +4,13 @@
 
 RailTrace is a browser-based laptop troubleshooting workspace. Open a compatible boardview to inspect pins and electrical connections, or mark verified points on a photo or blank grid. Each repair case has its own notes, measurements and backup.
 
+## Walk through a repair
+
+1. Start a case for one laptop and record the symptom you are investigating.
+2. Open a supported boardview, or use a board photo or blank grid if you have no board file.
+3. Select a pin to inspect its connections. On a photo or grid, mark only points you have verified. A shared net describes electrical connectivity, not the physical route of a copper trace.
+4. Save measurements and notes with the case. Export a backup before moving to another device or clearing browser data.
+
 ## Run locally
 
 Open `dist/index.html` directly in a modern browser, or serve it from localhost.
